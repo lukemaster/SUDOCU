@@ -18,43 +18,44 @@
 
 */
 
-struct candidate_solution {
+struct candidate_solution
+{
    struct candidate_solution *next;
    int row_eval;
-   int* arr;
+   int *arr;
 };
 
 int algorithm(int gprimitive[9][9], int g[9][9], int ve[2][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3]);
 int assigner(int element, int g[9][9], int m[3][3], int rlimsup, int rliminf, int climsup, int climinf);
 int calc_minimatrix(int x, int y);
-int check_columns(int g[9][9], int* arr, int row_eval, int index);
+int check_columns(int g[9][9], int *arr, int row_eval, int index);
 int check_el_in_minimatrix(int element, int m[3][3]);
 int check_matrix(int g[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3]);
-int check_minimatrix(int** g);
+int check_minimatrix(int **g);
 int check_starting_array(int idx, int *arr, int *match);
 int compair_minimatrix(int m1[3][3], int m2[3][3]);
 void count_elements(int g[9][9], int ve[2][9]);
 int count_els_without_be_assinged(int elements_nassigned[2][9], int g[9][9], int rlimsup, int rliminf, int climsup, int climinf);
 int count_zeros_g(int m[9][9]);
 int count_zeros_m(int m[3][3]);
-void copy_vector(int* dest, int* source, int size);
-int file(int g[9][9],char argv[1]);
+void copy_vector(int *dest, int *source, int size);
+int file(int g[9][9], char argv[1]);
 int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3]);
 int force(int element, int g[9][9], int rlimsup, int rliminf, int climsup, int climinf);
-//void insert_data(int m[9][9]);
+// void insert_data(int m[9][9]);
 int is_full_matrix(int g[9][9]);
 int is_number_allow(int g[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3], int x, int y, int number);
-int load_base_arr(int g[9][9], int row_eval, struct candidate_solution* base[9]);
-int* new_array(int els_without_be_assigned);
+int load_base_arr(int g[9][9], int row_eval, struct candidate_solution *base[9]);
+int *new_array(int els_without_be_assigned);
 int matrix_equal(int g[9][9], int h[9][9]);
 void part_matrix(int m[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3]);
-void permutation(int g[9][9], int *arr, int *match_arr, int start, int end, int row_eval, struct candidate_solution** head, int* base_sol_number);
+void permutation(int g[9][9], int *arr, int *match_arr, int start, int end, int row_eval, struct candidate_solution **head, int *base_sol_number);
 void printarray(int arr[], int size);
 void roll_left(int ve[2][9]);
 void show_array(int v[2][9]);
 void show_matrix(int m[9][9]);
 void show_minimatrix(int m[3][3]);
-int solver(int sorting, int p, int * d, int ve[2][9], int g[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3]);
+int solver(int sorting, int p, int *d, int ve[2][9], int g[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3]);
 int sort_array_desc(int ve[2][9], int n);
 int sort_array_asc(int ve[2][9], int n);
 void sort_by_elements(int nelements[2][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3]);
