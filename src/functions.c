@@ -163,7 +163,7 @@ int file(int g[9][9], char argv[1])
       {
          for (j = 0; j < 9; j++)
          {
-            if (fscanf(text, "%d", &g[i][j]) != 0)
+            if (fscanf(text, "%d", &g[i][j]) == 1)
             {
                if (g[i][j] > 9 || g[i][j] < 0)
                {
