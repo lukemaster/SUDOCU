@@ -1281,8 +1281,8 @@ int load_base_arr(int g[9][9], int row_eval, struct candidate_solution *base[9])
 
       permutation(g, arr, g[row_eval], 0, 9 - 1, row_eval, &base[k], &base_sol_number);
    }
-   arr = NULL;
    free(arr);
+   arr = NULL;
 
    return base_sol_number;
 }
@@ -1562,7 +1562,7 @@ int super_super_force(int g[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int
       while (tmp0 != NULL)
       {
          tmp1 = tmp0->next;
-         tmp0 = NULL;
+         free(tmp0->arr);
          free(tmp0);
          tmp0 = tmp1;
       }
