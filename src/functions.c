@@ -1405,7 +1405,7 @@ int super_super_force(int g[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int
                                                    if (match != 0)
                                                    {
                                                       copy_vector(g_a[8], tmp8->arr, 9);
-                                                      if (matrix_equal(g_a, g_primitiva) != 0)
+                                                      if (matrix_equal(g_a, g_primitiva) != 1)
                                                       {
                                                          for (i = 0; i < 9; i++)
                                                          {
@@ -1823,13 +1823,13 @@ int check_matrix(int g[9][9], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3
 
 int matrix_equal(int g[9][9], int h[9][9])
 {
-   int equal = 0, i, j;
+   int equal = 1, i, j;
 
-   for (i = 0; i < 9; i++)
+   for (i = 0; i < 9 && equal != 0; i++)
    {
-      for (j = 0; j < 9; j++)
+      for (j = 0; j < 9 && equal != 0; j++)
       {
-         equal = equal || g[i][j] == h[i][j];
+         equal = equal && g[i][j] == h[i][j];
       }
    }
 
