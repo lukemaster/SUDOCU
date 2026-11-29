@@ -75,9 +75,9 @@ void show_minimatrix(int m[3][3])
 {
    int i, j;
 
-   for (i = 0; i < 3 && valid != 0; i++)
+   for (i = 0; i < 3; i++)
    {
-      for (j = 0; j < 3 && valid != 0; j++)
+      for (j = 0; j < 3; j++)
       {
          printf("%d", m[i][j]);
       }
@@ -275,9 +275,9 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
 {
    int i, j, valid = 1, rlimsup, rliminf, climsup, climinf, found = 0;
 
-   for (i = 0; i < 3; i++)
+   for (i = 0; i < 3 && valid != 0; i++)
    {
-      for (j = 0; j < 3; j++)
+      for (j = 0; j < 3 && valid != 0; j++)
       {
          if (m[i][j] == element)
          {
