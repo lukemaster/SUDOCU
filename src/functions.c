@@ -268,26 +268,7 @@ int sort_array_asc(int ve[2][9], int n)
 
 int compair_minimatrix(int m1[3][3], int m2[3][3])
 {
-   int i, valid = 1, j;
-
-   for (i = 0; i < 3; i++)
-   {
-      for (j = 0; j < 3; j++)
-      {
-         if (m1[i][j] != m2[i][j])
-         {
-            valid = 0;
-         }
-      }
-   }
-   if (valid == 1)
-   {
-      return 1; // same mini matrix
-   }
-   else
-   {
-      return 0; // different mini matrix
-   }
+   return m1 == m2;
 }
 
 int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int m2[3][3], int m3[3][3], int m4[3][3], int m5[3][3], int m6[3][3], int m7[3][3], int m8[3][3], int m9[3][3])
@@ -306,7 +287,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
    }
    if (valid == 1)
    {
-      if ((compair_minimatrix(m, m1)) == 1)
+      if (compair_minimatrix(m, m1) == 1)
       {
          rlimsup = 2;
          rliminf = 0;
@@ -314,7 +295,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 0;
          found = assigner(element, g, m1, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m2) == 1)
+      else if (compair_minimatrix(m, m2) == 1)
       {
          rlimsup = 2;
          rliminf = 0;
@@ -322,7 +303,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 3;
          found = assigner(element, g, m2, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m3) == 1)
+      else if (compair_minimatrix(m, m3) == 1)
       {
          rlimsup = 2;
          rliminf = 0;
@@ -330,7 +311,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 6;
          found = assigner(element, g, m3, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m4) == 1)
+      else if (compair_minimatrix(m, m4) == 1)
       {
          rlimsup = 5;
          rliminf = 3;
@@ -338,7 +319,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 0;
          found = assigner(element, g, m4, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m5) == 1)
+      else if (compair_minimatrix(m, m5) == 1)
       {
          rlimsup = 5;
          rliminf = 3;
@@ -346,7 +327,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 3;
          found = assigner(element, g, m5, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m6) == 1)
+      else if (compair_minimatrix(m, m6) == 1)
       {
          rlimsup = 5;
          rliminf = 3;
@@ -354,7 +335,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 6;
          found = assigner(element, g, m6, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m7) == 1)
+      else if (compair_minimatrix(m, m7) == 1)
       {
          rlimsup = 8;
          rliminf = 6;
@@ -362,7 +343,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 0;
          found = assigner(element, g, m7, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m8) == 1)
+      else if (compair_minimatrix(m, m8) == 1)
       {
          rlimsup = 8;
          rliminf = 6;
@@ -370,7 +351,7 @@ int find_in_minimatrix(int element, int g[9][9], int m[3][3], int m1[3][3], int 
          climinf = 3;
          found = assigner(element, g, m8, rlimsup, rliminf, climsup, climinf);
       }
-      if (compair_minimatrix(m, m9) == 1)
+      else if (compair_minimatrix(m, m9) == 1)
       {
          rlimsup = 8;
          rliminf = 6;
